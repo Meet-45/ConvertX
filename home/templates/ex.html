@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF to Word Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    .upload-area {
+      border: 2px dashed #1e88e5;
+      background-color: #4285f4;
+      padding: 80px 20px;
+      border-radius: 10px;
+      color: white;
+      margin-top: 30px;
+      position: relative;
+    }
+
+    .upload-area:hover {
+      background-color: #357ae8;
+    }
+
+    .upload-button {
+      background-color: white;
+      color: black;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .upload-button i {
+      margin-right: 10px;
+    }
+
+    .upload-text {
+      margin-top: 20px;
+      font-size: 1em;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PDF to Word Converter</h1>
+
+  <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+    <div class="icon">📄📤</div>
+
+    <label class="upload-button">
+      <i>📁</i> CHOOSE FILES
+    </label>
+
+    <input type="file" id="fileInput" accept=".pdf" multiple>
+
+    <div class="upload-text">or drop files here</div>
+  </div>
+
+</body>
+</html>

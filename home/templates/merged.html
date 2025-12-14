@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<body class="p-3 m-0 border-0 bd-example m-0 border-0">
+    <h2>MERGE PDFS INTO PDF</h2>
+    <form method="post" enctype="multipart/form-data" id="pdfForm">
+        {% csrf_token %}
+        <div class="mb-3" style="max-width: 300px;">
+            <label for="formFile" class="form-label">Upload your PDF files </label>
+            <input class="form-control" name="pdfs" type="file" id="formFile" multiple accept="application/pdf" required>
+        </div>
+        <button type="submit" class="btn btn-success">Merge</button>
+         <div id="progressBarContainer" style="display:none; margin-top: 20px;">
+        <label>Merging...</label>
+        <div class="progress">
+            <div id="progressBar"
+                 class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                 role="progressbar" style="width: 0%;">
+            </div>
+        </div>
+    </div>
+    </form>
+    {% if converted_file_url %}
+    <h3>Merged File:</h3>
+    {% comment %} <img src="{{ converted_image_url }}" alt="Converted Image" style="max-width:300px;"> {% endcomment %}
+    <p><a href="{{ converted_file_url }}" download>Download {{file_format}}</a></p>
+    {% endif %}
+    <script>
+document.getElementById('pdfForm').addEventListener('submit', function () {
+    
+    document.getElementById('progressBarContainer').style.display = 'block';
+
+    let progressBar = document.getElementById('progressBar');
+    let percent = 0;
+
+    let interval = setInterval(function () {
+        if (percent < 100) {
+            percent += 1;
+            progressBar.style.width = percent + '%';
+            progressBar.innerText = percent + '%';
+        } else {
+            clearInterval(interval); 
+        }
+    }, 45); 
+});
+</script>
+    {% endblock content %}

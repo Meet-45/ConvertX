@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<body class="p-3 m-0 border-0 bd-example m-0 border-0">
+    <h2>Convert PNG to HEIC</h2>
+    <form method="post" enctype="multipart/form-data" id="pdfForm">
+        {% csrf_token %}
+        <div class="mb-3" style="max-width: 300px;">
+            <label for="formFile" class="form-label">Upload your PNG file </label>
+            <input class="form-control" name="image" type="file" id="formFile" accept=".png" required>
+        </div>
+        <button type="submit" class="btn btn-warning">Convert</button>
+ <div id="progressBarContainer" style="display:none; margin-top: 20px;">
+        <label>Converting...</label>
+        <div class="progress">
+            <div id="progressBar"
+                 class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+                 role="progressbar" style="width: 0%;">
+            </div>
+        </div>
+    </div>
+    </form>
+    {% if converted_image_url %}
+    <h3>Converted Image:</h3>
+    <img src="{{ converted_image_url }}" alt="Converted Image" style="max-width:300px;">
+    <p><a href="{{ converted_image_url }}" download>Download {{file_format}}</a></p>
+    {% endif %}
+
+    <script>
+document.getElementById('pdfForm').addEventListener('submit', function () {
+    
+    document.getElementById('progressBarContainer').style.display = 'block';
+
+    let progressBar = document.getElementById('progressBar');
+    let percent = 0;
+
+    let interval = setInterval(function () {
+        if (percent < 100) {
+            percent += 1;
+            progressBar.style.width = percent + '%';
+            progressBar.innerText = percent + '%';
+        } else {
+            clearInterval(interval); 
+        }
+    }, 45); 
+});
+</script>
+    {% endblock content %}
